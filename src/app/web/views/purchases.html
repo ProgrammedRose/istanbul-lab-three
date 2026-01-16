@@ -3,6 +3,7 @@
 <head><title>Покупки</title></head>
 <body>
 <h1>Покупки</h1>
+<p>Вы вошли как: {{ user.username }} (Роль: {{ user.role }})</p>
 
 <table border="1">
 <tr><th>Книга</th><th>Количество</th><th>Итого</th><th>Время</th></tr>
@@ -10,8 +11,8 @@
 <tr>
 <td>{{ p.book_title }}</td>
 <td>{{ p.quantity }}</td>
-<td>{{ p.total_price }}</td>
-<td>{{ p.date }}</td>
+<td>{{ "%.2f"|format(p.total_price) }}</td>
+<td>{{ p.date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
 </tr>
 {% endfor %}
 </table>

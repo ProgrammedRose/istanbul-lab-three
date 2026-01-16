@@ -23,3 +23,12 @@ class PurchaseDB(Base):
     date = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     book = relationship("BookDB", lazy="joined")
+
+
+class UserDB(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String(50), unique=True, nullable=False)
+    hashed_password = Column(String(100), nullable=False)
+    role = Column(String(20), nullable=False)  # 'admin', 'user', 'anonymous'

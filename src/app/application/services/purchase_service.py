@@ -7,9 +7,10 @@ from src.app.application.dto.purchase_dto import (
 )
 from src.app.domain.entities.purchase import Purchase
 from src.app.domain.rules.purchase_rules import check_max_purchases
-from src.app.domain.entities.book import Book
+from src.app.domain.rules.role_rules import check_user_or_admin_role
 
 MAX_QUANTITY = 50
+MAX_PURCHASES = 5
 
 class PurchaseService:
 
@@ -33,7 +34,8 @@ class PurchaseService:
             for p in purchases
         ]
 
-    def create_purchase(self, dto: PurchaseCreateDTO) -> None:
+    def create_purchase(self, dto: PurchaseCreateDTO, current_role: str = "user") -> None:
+        check_user_or_admin_role(current_role)
         check_max_purchases(self.purchase_repository.count())
 
         if dto.quantity > MAX_QUANTITY:
@@ -45,9 +47,5 @@ class PurchaseService:
         if book is None:
             raise ValueError("Book not found")
 
-        # Убедитесь, что у книги есть ID
-        if book.id is None:
-            raise ValueError("Book ID is missing")
-
-        purchase = Purchase(book=book, quantity=dto.quantity)
+        purchase = Purchase(book, dto.quantity)
         self.purchase_repository.add(purchase)

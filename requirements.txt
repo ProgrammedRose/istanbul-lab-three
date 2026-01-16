@@ -9,3 +9,10 @@ psycopg2-binary
 alembic
 
 python-multipart
+
+
+grpcio
+grpcio-tools
+protobuf
+
+netcat

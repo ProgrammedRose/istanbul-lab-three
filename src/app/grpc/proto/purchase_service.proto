@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package bookstore;
+
+service PurchaseService {
+  rpc CreatePurchase (CreatePurchaseRequest) returns (CreatePurchaseResponse) {}
+  rpc GetPurchases (GetPurchasesRequest) returns (GetPurchasesResponse) {}
+}
+
+message Purchase {
+  string book_title = 1;
+  int32 quantity = 2;
+  float total_price = 3;
+  string date = 4;
+}
+
+message CreatePurchaseRequest {
+  int32 book_id = 1;
+  int32 quantity = 2;
+}
+message CreatePurchaseResponse {}
+
+message GetPurchasesRequest {}
+message GetPurchasesResponse {
+  repeated Purchase purchases = 1;
+}

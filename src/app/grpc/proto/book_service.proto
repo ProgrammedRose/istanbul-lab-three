@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package bookstore;
+
+service BookService {
+  rpc GetBooks (GetBooksRequest) returns (GetBooksResponse) {}
+  rpc CreateBook (CreateBookRequest) returns (CreateBookResponse) {}
+  rpc DeleteBook (DeleteBookRequest) returns (DeleteBookResponse) {}
+}
+
+message Book {
+  int32 id = 1;
+  string title = 2;
+  string author = 3;
+  float price = 4;
+}
+
+message GetBooksRequest {}
+message GetBooksResponse {
+  repeated Book books = 1;
+}
+
+message CreateBookRequest {
+  string title = 1;
+  string author = 2;
+  float price = 3;
+}
+message CreateBookResponse {
+  int32 id = 1;
+}
+
+message DeleteBookRequest {
+  int32 book_id = 1;
+}
+message DeleteBookResponse {}

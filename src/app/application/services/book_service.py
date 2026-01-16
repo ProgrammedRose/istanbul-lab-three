@@ -7,6 +7,7 @@ from src.app.application.dto.book_dto import (
     BookReadDTO
 )
 from src.app.domain.entities.book import Book
+from src.app.domain.rules.role_rules import check_admin_role
 
 
 # Сервис книжки
@@ -21,21 +22,17 @@ class BookService:
         books = self.repository.get_all()
         return [
             BookReadDTO(
-                id=i,
+                id=book.id,
                 title=book.title,
                 author=book.author,
                 price=book.price
-            )
-            for i, book in enumerate(books)
+            ) for book in books
         ]
-
-    def add_book(self, dto: BookCreateDTO) -> int:
-        book = Book(dto.title, dto.author, dto.price)
-        return self.repository.add(book)
-
-    def update_book(self, book_id: int, dto: BookUpdateDTO) -> None:
+    def update_book(self, book_id: int, dto: BookUpdateDTO, current_role: str = "admin") -> None:
+        check_admin_role(current_role)
         book = Book(dto.title, dto.author, dto.price)
         self.repository.update(book_id, book)
 
-    def delete_book(self, book_id: int) -> None:
+    def delete_book(self, book_id: int, current_role: str = "admin") -> None:
+        check_admin_role(current_role)
         self.repository.delete(book_id)

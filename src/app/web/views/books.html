@@ -3,6 +3,7 @@
 <head><title>Книги</title></head>
 <body>
     <h1>Книги</h1>
+    <p>Вы вошли как: {{ user.username }} (Роль: {{ user.role }})</p>
 
     <table border="1">
     <tr><th>ID</th><th>Заголовок</th><th>Автор</th><th>Цена за шт</th></tr>
@@ -16,7 +17,23 @@
     {% endfor %}
     </table>
 
+    {% if user.role == "admin" %}
+    <p><a href="#" onclick="document.getElementById('create-book-form').style.display='block'; return false;">Добавить книгу</a></p>
+
+    <div id="create-book-form" style="display:none; margin:20px; padding:20px; border:1px solid #ccc;">
+        <h3>Добавить новую книгу</h3>
+        <form method="post" action="/api/books">
+            <input type="text" name="title" placeholder="Название" required>
+            <input type="text" name="author" placeholder="Автор" required>
+            <input type="number" name="price" step="0.01" placeholder="Цена" required>
+            <button type="submit">Добавить</button>
+            <button type="button" onclick="document.getElementById('create-book-form').style.display='none';">Отмена</button>
+        </form>
+    </div>
+    {% endif %}
+
     <a href="/web/purchase">Купить книгу</a>
     <a href="/web/purchases">Посмотреть покупки</a>
+    <a href="/docs">API Документация</a>
 </body>
 </html>
